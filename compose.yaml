@@ -1,3 +1,4 @@
+
 services:
   db:
     image: postgres:17-alpine
@@ -15,7 +16,7 @@ services:
       retries: 20
 
   app:
-    build: .
+    image: retailops:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       DB_HOST: db
@@ -32,3 +33,4 @@ services:
 
 volumes:
   retailops_data:
+
